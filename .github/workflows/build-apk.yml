@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   build-apk:
-    name: Build Debug APK
+    name: Build Release APK
     runs-on: ubuntu-latest
 
     steps:
@@ -45,7 +45,7 @@ jobs:
             "$SDK_MANAGER" --install "platforms;android-37.0" || "$SDK_MANAGER" --install "platforms;android-37" || true
           fi
 
-      - name: Prepare debug keystore and env file
+      - name: Prepare signing keystore and env file
         run: |
           if [ -f debug.keystore.base64 ]; then
             tr -d '\r\n ' < debug.keystore.base64 | base64 -d > debug.keystore
@@ -60,6 +60,13 @@ jobs:
               -validity 10000 \
               -dname "CN=Android Debug,O=Android,C=US"
           fi
+          cp debug.keystore /tmp/ci-release.jks
+          keytool -changealias \
+            -keystore /tmp/ci-release.jks \
+            -storepass android \
+            -alias androiddebugkey \
+            -destalias upload \
+            -keypass android
           if [ ! -f .env ] && [ -f .env.example ]; then
             cp .env.example .env
           fi
@@ -70,13 +77,43 @@ jobs:
         with:
           validate-wrappers: false
 
-      - name: Build Debug APK
-        run: ./gradlew :app:assembleDebug --stacktrace --no-daemon
+      - name: Build Release APK
+        env:
+          KEYSTORE_PATH: /tmp/ci-release.jks
+          STORE_PASSWORD: android
+          KEY_PASSWORD: android
+        run: ./gradlew :app:assembleRelease --stacktrace --no-daemon
 
-      - name: Verify APK output
+      - name: Sign with v1/v2/v3 and verify APK
         run: |
-          ls -lh app/build/outputs/apk/debug/app-debug.apk
-          cp app/build/outputs/apk/debug/app-debug.apk Quran-Kareem.apk
+          APK_IN="app/build/outputs/apk/release/app-release.apk"
+          if [ ! -f "$APK_IN" ]; then
+            echo "Release APK not found at $APK_IN"
+            ls -la app/build/outputs/apk/release/ || true
+            exit 1
+          fi
+          APKSIGNER="$(find "${ANDROID_HOME:-/usr/local/lib/android/sdk}/build-tools" -name apksigner 2>/dev/null | sort -V | tail -n 1)"
+          ZIPALIGN="$(find "${ANDROID_HOME:-/usr/local/lib/android/sdk}/build-tools" -name zipalign 2>/dev/null | sort -V | tail -n 1)"
+          if [ -n "$APKSIGNER" ]; then
+            "$APKSIGNER" sign \
+              --ks /tmp/ci-release.jks \
+              --ks-pass pass:android \
+              --ks-key-alias upload \
+              --key-pass pass:android \
+              --v1-signing-enabled true \
+              --v2-signing-enabled true \
+              --v3-signing-enabled true \
+              --out Quran-Kareem.apk \
+              "$APK_IN"
+            "$APKSIGNER" verify --verbose --print-certs Quran-Kareem.apk
+          else
+            cp "$APK_IN" Quran-Kareem.apk
+          fi
+          if [ -n "$ZIPALIGN" ]; then
+            "$ZIPALIGN" -c -P 16 4 Quran-Kareem.apk
+          fi
+          ls -lh Quran-Kareem.apk
+          rm -f /tmp/ci-release.jks
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
@@ -90,9 +127,9 @@ jobs:
         if: github.event_name != 'pull_request'
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.${{ github.run_number }}
-          name: Quran Kareem APK v1.0.${{ github.run_number }}
-          body: "Quran Kareem (15-line Mushaf) Android APK ready to download and install."
+          tag_name: v1.1.${{ github.run_number }}
+          name: Quran Kareem APK v1.1.${{ github.run_number }}
+          body: "Quran Kareem (15-line Mushaf) Release APK ready to download and install. If an older version is already installed on your phone, please uninstall it first."
           files: Quran-Kareem.apk
           make_latest: "true"
           generate_release_notes: false
