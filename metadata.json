@@ -1,0 +1,6 @@
+{
+  "name": "قرآن کریم",
+  "description": "قرآن کریم کی خوبصورت تلاوت ایپ: آخری پڑھا گیا صفحہ، تمام ۳۰ پاروں کی فہرست، والیوم بٹن سے صفحات کی تبدیلی، رنگوں کے ۴ تھیمز اور روزانہ تلاوت کی یاد دہانی۔",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

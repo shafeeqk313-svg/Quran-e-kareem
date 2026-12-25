@@ -1,0 +1,112 @@
+<resources>
+    <string name="app_name">قرآن کریم</string>
+    <string name="app_subtitle">القرآن المجید • تلاوت و رہنمائی</string>
+    <string name="last_read_label">آخری پڑھا گیا صفحہ</string>
+    <string name="continue_reading">تلاوت جاری رکھیں</string>
+    <string name="start_reading">تلاوت شروع کریں</string>
+    <string name="all_paras_title">۳۰ پاروں کی فہرست</string>
+    <string name="search_paras_hint">پارہ نمبر، نام یا سورت تلاش کریں…</string>
+    <string name="no_search_results">کوئی پارہ نہیں ملا</string>
+    <string name="no_search_results_tip">کوئی اور لفظ یا پارہ نمبر لکھ کر دوبارہ کوشش کریں</string>
+    <string name="para_label">پارہ</string>
+    <string name="page_label">صفحہ</string>
+    <string name="of_pages">از ۶۱۱</string>
+    <string name="surah_label">سورۃ</string>
+    <string name="currently_reading">موجودہ تلاوت</string>
+
+    <!-- Actions & Top Bar -->
+    <string name="action_themes">رنگ تبدیل کریں</string>
+    <string name="action_reminder">یاد دہانی</string>
+    <string name="action_settings">ترتیبات</string>
+    <string name="action_back">واپس</string>
+    <string name="action_bookmark">نشان محفوظ کریں</string>
+    <string name="action_bookmarked">نشان محفوظ ہو گیا</string>
+    <string name="action_prev_page">پچھلا صفحہ</string>
+    <string name="action_next_page">اگلا صفحہ</string>
+    <string name="action_retry">دوبارہ کوشش کریں</string>
+    <string name="action_jump_page">صفحے پر جائیں</string>
+    <string name="action_close">بند کریں</string>
+    <string name="action_save">محفوظ کریں</string>
+    <string name="action_cancel">منسوخ کریں</string>
+
+    <!-- Themes -->
+    <string name="theme_sheet_title">رنگوں کا انتخاب</string>
+    <string name="theme_sheet_subtitle">تلاوت کے لیے اپنی پسندیدہ رنگ اسکیم منتخب کریں</string>
+    <string name="theme_emerald">زمرد سبز</string>
+    <string name="theme_emerald_desc">کلاسک اسلامی سبز اور سنہری حاشیہ</string>
+    <string name="theme_parchment">قدیم کاغذ</string>
+    <string name="theme_parchment_desc">آنکھوں کے لیے آرام دہ ہلکا بھورا کاغذ</string>
+    <string name="theme_night">رات کا مطالعہ</string>
+    <string name="theme_night_desc">رات کی تلاوت کے لیے گہرا پرسکون رنگ</string>
+    <string name="theme_sapphire">نیلم نیلا</string>
+    <string name="theme_sapphire_desc">نکھرا ہوا شاہی نیلا اور چمکدار سنہری</string>
+
+    <!-- Volume Button Settings -->
+    <string name="settings_title">ایپ ترتیبات</string>
+    <string name="volume_nav_title">والیوم بٹن سے صفحات پلٹیں</string>
+    <string name="volume_nav_desc">قرآن پڑھتے ہوئے موبائل کے والیوم بٹن سے صفحہ آگے یا پیچھے کریں</string>
+    <string name="volume_nav_active">والیوم بٹن فعال</string>
+    <string name="volume_invert_title">بٹن کی سمت تبدیل کریں</string>
+    <string name="volume_invert_desc_normal">والیوم کم کریں = اگلا صفحہ • والیوم زیادہ کریں = پچھلا صفحہ</string>
+    <string name="volume_invert_desc_inverted">والیوم زیادہ کریں = اگلا صفحہ • والیوم کم کریں = پچھلا صفحہ</string>
+    <string name="keep_screen_on_title">اسکرین روشن رکھیں</string>
+    <string name="keep_screen_on_desc">تلاوت کے دوران اسکرین خود بند نہ ہو</string>
+    <string name="font_size_title">خط کا سائز</string>
+    <string name="font_size_desc">قرآنی آیات کے حروف کا سائز اپنی سہولت سے بڑھائیں یا کم کریں</string>
+    <string name="sample_arabic_preview">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</string>
+
+    <!-- Reminder & Notifications -->
+    <string name="reminder_title">روزانہ تلاوت کی یاد دہانی</string>
+    <string name="reminder_subtitle">مقررہ وقت پر قرآن کریم پڑھنے کی یاد دہانی حاصل کریں</string>
+    <string name="reminder_enable_title">یاد دہانی فعال کریں</string>
+    <string name="reminder_enable_desc">روزانہ منتخب وقت پر نوٹیفکیشن موصول ہو گا</string>
+    <string name="reminder_time_label">یاد دہانی کا وقت</string>
+    <string name="reminder_change_time">وقت تبدیل کریں</string>
+    <string name="reminder_test_btn">ٹیسٹ نوٹیفکیشن بھیجیں</string>
+    <string name="reminder_test_sent">ٹیسٹ نوٹیفکیشن بھیج دیا گیا ہے</string>
+    <string name="reminder_permission_needed">نوٹیفکیشن کی اجازت درکار ہے تاکہ یاد دہانی بھیجی جا سکے</string>
+    <string name="reminder_permission_denied">نوٹیفکیشن کی اجازت مسترد کر دی گئی۔ برائے کرم سیٹنگز میں اجازت دیں۔</string>
+    <string name="reminder_saved">یاد دہانی کا وقت محفوظ کر لیا گیا</string>
+    <string name="reminder_disabled">یاد دہانی بند کر دی گئی</string>
+    <string name="notif_channel_name">قرآن کریم یاد دہانی</string>
+    <string name="notif_channel_desc">روزانہ قرآن کریم کی تلاوت کے لیے یاد دہانی</string>
+    <string name="notif_title">تلاوتِ قرآن کریم کا وقت</string>
+    <string name="notif_body">اپنے دن کا آغاز برکت کے ساتھ کریں اور جہاں سے چھوڑا تھا وہاں سے تلاوت جاری رکھیں۔</string>
+
+    <!-- Reader States -->
+    <string name="reader_loading">صفحہ کھولا جا رہا ہے…</string>
+    <string name="reader_error_offline">یہ صفحہ کھولنے میں مسئلہ پیش آیا۔ برائے کرم دوبارہ کوشش کریں۔</string>
+    <string name="reader_saved_offline">مکمل آف لائن دستیاب</string>
+    <string name="reader_page_jump_title">صفحہ نمبر درج کریں (۲ تا ۶۱۱)</string>
+    <string name="reader_page_jump_hint">مصحف صفحہ نمبر</string>
+    <string name="reader_page_jump_error">براہ کرم ۲ سے ۶۱۱ کے درمیان درست صفحہ نمبر درج کریں</string>
+    <string name="reader_bismillah">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</string>
+    <string name="hero_banner_desc">اسلامی جیومیٹرک نقش و نگار</string>
+    <string name="bookmark_saved_toast">%1$s آخری پڑھے گئے صفحے کے طور پر محفوظ ہو گیا</string>
+    <string name="volume_hint_banner">والیوم بٹن سے صفحات آگے پیچھے کیے جا سکتے ہیں</string>
+    <string name="am_label">صبح</string>
+    <string name="pm_label">شام</string>
+    <string name="cached_pages_count">مکمل پی ڈی ایف محفوظ</string>
+    <string name="clear_hint_tap">تلاوت کا ماحول چھپانے یا دکھانے کے لیے صفحے پر ٹیپ کریں</string>
+    <string name="mushaf_edition_badge">۱۵ سطور مصحف • مجمع الملک فہد</string>
+    <string name="mushaf_mode_title">اصل پی ڈی ایف مصحف (۱۵ سطور)</string>
+    <string name="mushaf_mode_desc">آپ کا شامل کردہ اصل ۶۱۱ صفحات والا مصحف مکمل آف لائن محفوظ ہے</string>
+    <string name="mushaf_mode_chip_image">اصل مصحف</string>
+    <string name="mushaf_mode_chip_text">سادہ متن</string>
+    <string name="mushaf_page_desc">قرآن کریم مصحف %1$s</string>
+    <string name="mushaf_zoom_reset">زوم ختم کریں</string>
+    <string name="para_pages_range">صفحہ %1$s تا %2$s</string>
+    <string name="quick_cover">سرورق</string>
+    <string name="quick_surah_index">سورتوں کی فہرست</string>
+    <string name="quick_waqf_signs">رموزِ اوقاف</string>
+    <string name="pdf_ready_badge">آف لائن پی ڈی ایف • ۶۱۱ صفحات</string>
+    <string name="pdf_zoom_hint">صفحے پر ایک بار ٹیپ کرنے سے فل اسکرین آن اور آف کے بٹن آ جاتے ہیں</string>
+    <string name="fullscreen_on">فل اسکرین آن</string>
+    <string name="fullscreen_off">فل اسکرین آف</string>
+    <string name="fullscreen_on_toast">فل اسکرین آن ہو گئی۔ بارز دیکھنے کے لیے صفحے پر ٹیپ کریں</string>
+    <string name="fullscreen_off_toast">فل اسکرین بند ہو گئی</string>
+    <string name="nav_home">ہوم</string>
+    <string name="nav_paras">پاروں کی فہرست</string>
+    <string name="nav_reminder">یاد دہانی</string>
+    <string name="nav_settings">ترتیبات</string>
+</resources>
